@@ -1,0 +1,9 @@
+Change ID,Description,Impact,Status
+CR001,Imputed missing CouponCode values with category 'No Coupon' instead of deleting rows,Preserved 309 records; avoided loss of statistical power from listwise deletion,Resolved
+CR002,Checked for fully duplicated rows and duplicate OrderID/TrackingNumber values,0 duplicates found (dataset was already unique on identifiers),Verified
+CR003,Standardized Date column to ISO 8601 (YYYY-MM-DD) datetime format,"1,200 dates parsed successfully; 0 unparseable dates",Resolved
+CR004,Trimmed whitespace and applied consistent Title Case to text/categorical columns,"Ensures consistent grouping/filtering downstream (Product, PaymentMethod, OrderStatus, ReferralSource)",Resolved
+CR005,Rounded UnitPrice and TotalPrice to 2 decimal places (numeric precision standard),"Consistent currency formatting across all 1,200 rows",Resolved
+CR006,Validated Quantity x UnitPrice = TotalPrice for every row,0 mismatches found -- pricing data confirmed internally consistent,Verified
+CR007,"Validated ID formats (OrderID, CustomerID, TrackingNumber) against expected regex patterns",100% of IDs conform to expected format,Verified
+CR008,IQR-based outlier scan on UnitPrice and TotalPrice,"Informational only -- no rows removed, no extreme outliers requiring action",Verified
